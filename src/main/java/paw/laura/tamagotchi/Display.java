@@ -1,0 +1,33 @@
+package paw.laura.tamagotchi;
+
+public class Display {
+    // Box chars: ╔ ╗ ╚ ╝ ║ ═ ╠ ╣ ╦ ╩ ╬
+    public static void displayStatus (Pet pet) {
+        clearScreen();
+
+        String border = "═".repeat(32);
+
+        System.out.println("╔" + border + "╗");
+        System.out.printf("║  %-28s  ║%n", pet.getName() + "   (Age: " + pet.getAge() + ")");
+        System.out.println("║" + " ".repeat(32) + "║");
+        System.out.printf("║  %-28s  ║%n", "        " + pet.getFace());
+        System.out.println("║" + " ".repeat(32) + "║");
+        printStat("Hunger", pet.getHunger(), 32);
+        printStat("Happiness", pet.getHappiness(), 32);
+        printStat("Energy", pet.getEnergy(), 32);
+        System.out.println("╚" + border + "╝");
+    }
+
+    private static void printStat(String label, int value, int width){
+        System.out.printf("║  %-12s %15s  ║%n", label + ":", value);
+    }
+
+    private static void clearScreen(){
+        // might not work in the intellij run console
+        System.out.print("\033[H\033[2J");
+        System.out.flush();
+    }
+
+    private Display() {}  // prevent instantiation
+}
+
