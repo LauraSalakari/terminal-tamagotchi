@@ -21,13 +21,18 @@ public class Display {
     }
 
     private static void printStat(String label, int value, int width){
-        System.out.printf("║  %-12s %15s  ║%n", label + ":", value);
+        System.out.printf("║  %-10s [%s] %3d%%  ║%n", label, bar(value), value);
     }
 
     private static void clearScreen(){
         // might not work in the intellij run console
         System.out.print("\033[H\033[2J");
         System.out.flush();
+    }
+
+    private static String bar (int value){
+        int filled = (int)Math.round((double) value / 10); // this seems a bit of an ugly way to cast things
+        return "█".repeat(filled) + "░".repeat(10 - filled);
     }
 
     private Display() {}  // prevent instantiation
