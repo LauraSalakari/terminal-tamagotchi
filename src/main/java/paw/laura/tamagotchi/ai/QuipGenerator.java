@@ -13,7 +13,6 @@ import java.net.http.HttpResponse;
 
 public class QuipGenerator {
     private static final HttpClient client = HttpClient.newHttpClient();
-    private final String apiKey = System.getenv("LLM_API_KEY");
 
     public static String generateQuip(Pet pet) {
         String prompt = buildPrompt(pet);
@@ -43,6 +42,7 @@ public class QuipGenerator {
                 """.formatted(pet.getName(), pet.getMood(), pet.getHunger(), pet.getHappiness(), pet.getEnergy(), pet.getAge(), pet.isSleeping() ? "yes" : "no").replace("\n", "\\n");
     }
 
+    // TODO: make this async
     private static String callApi(String prompt) {
         String json = """
                 {
