@@ -99,7 +99,7 @@ public class Pet {
             case CONTENT   -> "(=o-o=)";
             case BORED     -> "(¬_¬\")";
             case HUNGRY    -> "(=o_o=)";
-            case TIRED     -> "(=-.-)";
+            case TIRED     -> "(Zz-.-)";
             case MISERABLE -> "(=;_;=)";
         };
     }

@@ -1,6 +1,7 @@
 package paw.laura.tamagotchi.display;
 
 import paw.laura.tamagotchi.Pet;
+import paw.laura.tamagotchi.ai.QuipGenerator;
 
 public class Display {
     // Box chars: ╔ ╗ ╚ ╝ ║ ═ ╠ ╣ ╦ ╩ ╬
@@ -8,6 +9,7 @@ public class Display {
         clearScreen();
 
         String border = "═".repeat(32);
+        String quip = QuipGenerator.generateQuip(pet);
 
         System.out.println("╔" + border + "╗");
         System.out.printf("║  %-28s  ║%n", pet.getName() + "   (Age: " + pet.getAge() + ")");
@@ -18,6 +20,7 @@ public class Display {
         printStat("Happiness", pet.getHappiness(), 32);
         printStat("Energy", pet.getEnergy(), 32);
         System.out.println("╚" + border + "╝");
+        System.out.println(quip);
     }
 
     private static void printStat(String label, int value, int width){
