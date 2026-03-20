@@ -1,4 +1,6 @@
-package paw.laura.tamagotchi;
+package paw.laura.tamagotchi.display;
+
+import paw.laura.tamagotchi.Pet;
 
 public class Display {
     // Box chars: ╔ ╗ ╚ ╝ ║ ═ ╠ ╣ ╦ ╩ ╬

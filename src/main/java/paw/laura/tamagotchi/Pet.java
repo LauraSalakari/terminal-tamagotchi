@@ -27,6 +27,20 @@ public class Pet {
         hunger = clamp(hunger - 30);
     }
 
+    public void play(){
+        happiness = clamp(happiness + 20);
+        energy = clamp(energy - 20);
+    }
+
+    public void sleep() {
+        energy = clamp(energy + 20);
+        sleeping = true;
+    }
+
+    public void wake() {
+        sleeping = false;
+    }
+
     public String getName(){
         return name;
     }

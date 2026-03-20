@@ -1,9 +1,14 @@
 package paw.laura.tamagotchi;
 
+import paw.laura.tamagotchi.command.CommandHandler;
+import paw.laura.tamagotchi.display.Display;
+
 public class Main {
     public static void main(String[] args) {
         Pet pet = new Pet("Fluffy");
 
-        Display.displayStatus(pet);
+        // Display.displayStatus(pet);
+
+        new CommandHandler(pet).start();
     }
 }
