@@ -18,7 +18,6 @@ public class CommandHandler {
                 "play", pet::play,
                 "sleep", pet::sleep,
                 "wake", pet::wake,
-                "status", () -> displayStatus(pet),
                 "quit", () -> running = false
         );
     }
@@ -35,7 +34,7 @@ public class CommandHandler {
             if (command != null) {
                 command.run();
             } else {
-                System.out.println("Unknown command. Try feed, play, sleep, wake, status, or quite.");
+                System.out.println("Unknown command. Try feed, play, sleep, wake, or quit.");
             }
         }
     }

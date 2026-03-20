@@ -19,7 +19,7 @@ public class Pet {
         this.hunger = 20;
         this.happiness = 80;
         this.energy = 80;
-        this.age = 1;
+        this.age = 0;
     }
 
     // methods
@@ -33,12 +33,28 @@ public class Pet {
     }
 
     public void sleep() {
-        energy = clamp(energy + 20);
+        energy = clamp(energy + 10);
         sleeping = true;
     }
 
     public void wake() {
         sleeping = false;
+    }
+
+    public void decayStats(){
+        hunger = clamp(hunger + 5);
+        happiness = clamp(happiness - 5);
+        energy = clamp(energy - 5);
+    }
+
+    public void decayStatsAsleep(){
+        hunger = clamp(hunger + 5);
+        happiness = clamp(happiness - 5);
+        energy = clamp(energy + 5);
+    }
+
+    public void age() {
+        age++;
     }
 
     public String getName(){
